@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="home-hero">
+  <h1>Welcome</h1>
+  <p>Pick a category or start a general timed quiz.</p>
+  <div class="category-grid">
+    <a class="cat-card" href="{% url 'quiz:page' %}?total=10">All Categories</a>
+    {% for category in categories %}
+      <a class="cat-card" href="{% url 'quiz:page' %}?category={{ category.id }}&total=10">{{ category.name }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

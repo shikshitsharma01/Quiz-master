@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quiz — Animated</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <nav class="topnav">
+    <div class="nav-left"><a href="{% url 'quiz:home' %}" class="brand">✨ Quiz</a></div>
+    <div class="nav-right">
+      <a class="navlink" href="{% url 'quiz:page' %}">Take Quiz</a>
+      <a class="navlink" href="{% url 'quiz:dashboard' %}">My Attempts</a>
+      <a class="navlink" href="{% url 'quiz:leaderboard' %}">Leaderboard</a>
+      <a class="navlink" href="{% url 'admin:index' %}">Admin</a>
+    </div>
+  </nav>
+  <main class="mainwrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">Made with ❤️ — Animated UI</footer>
+</body>
+</html>

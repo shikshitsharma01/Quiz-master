@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Attempts (this browser session)</h2>
+<table class="leaderboard">
+  <thead><tr><th>#</th><th>Score</th><th>Category</th><th>Date</th><th>Export</th></tr></thead>
+  <tbody>
+    {% for r in recent %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ r.score }} / {{ r.total_questions }}</td>
+        <td>{{ r.category.name if r.category else 'All' }}</td>
+        <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+        <td><a href="{% url 'quiz:view_result' r.id %}">View</a> | <a href="{% url 'quiz:export_csv' r.id %}">CSV</a> | <a href="{% url 'quiz:export_pdf' r.id %}">PDF</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No attempts yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

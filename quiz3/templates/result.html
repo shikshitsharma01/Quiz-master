@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Result</h2>
+<p>Session: {{ result.session_id|slice:":8" }}</p>
+<p>Score: <strong>{{ result.score }}</strong> / {{ result.total_questions }}</p>
+<p>Category: {{ result.category.name if result.category else 'All' }}</p>
+<h3>Details</h3>
+<ul>
+  {% for d in result.details %}
+    <li>Q {{ d.question_id }} — Choice: {{ d.choice_id|default:"-" }} — {% if d.correct %}✔{% else %}✖{% endif %}</li>
+  {% endfor %}
+</ul>
+<p><a href="{% url 'quiz:export_csv' result.id %}">Download CSV</a> | <a href="{% url 'quiz:export_pdf' result.id %}">Download PDF</a></p>
+{% endblock %}

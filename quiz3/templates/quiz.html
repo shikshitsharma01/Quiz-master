@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="quiz-container" id="quizApp" data-start-url="{% url 'quiz:start_quiz' %}">
+  <header class="quiz-header">
+    <h1 class="brand">✨ Quiz</h1>
+    <div class="meta">
+      <div id="categoryLabel">Category: <span id="categoryName">All</span></div>
+      <div id="scorePanel">Score: <span id="score">0</span></div>
+    </div>
+  </header>
+
+  <main class="card" id="card">
+    <div class="card-inner" id="cardInner">
+      <div class="question-area fade-in" id="questionArea">
+        <div class="q-top">
+          <div class="q-number" id="qNumber">Q 1</div>
+          <div class="timer" id="timer">
+            <div class="timer-bar" id="timerBar"></div>
+          </div>
+        </div>
+
+        <div class="q-body">
+          <div id="qText" class="q-text"></div>
+          <img id="qImage" class="q-image" src="" alt="" style="display:none">
+        </div>
+
+        <ul class="choices" id="choicesList"></ul>
+      </div>
+
+      <div class="result-area invisible" id="resultArea">
+        <h2>Results</h2>
+        <div id="summary"></div>
+        <button id="downloadCSV" class="btn">Export CSV (Client)</button>
+        <div style="margin-top:12px;">
+          <a id="downloadPDF" class="btn" href="#" target="_blank" style="display:none">Export PDF (Server)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="quiz-footer">
+    <div class="controls">
+      <a href="{% url 'quiz:leaderboard' %}" class="btn">Leaderboard</a>
+      <a href="{% url 'quiz:dashboard' %}" class="btn">My Attempts</a>
+    </div>
+  </footer>
+</div>
+
+<script src="{% static 'quiz.js' %}"></script>
+{% endblock %}
